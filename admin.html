@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Paneli | GastroAtölye</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=charts-1">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <a class="brand" href="index.html">
+                <span class="brand-mark"><i class="fa-solid fa-wheat-awn"></i></span>
+                <span><strong>Gastro</strong><small>YÖNETİM</small></span>
+            </a>
+            <nav class="admin-nav">
+                <a class="active" href="#genel"><i class="fa-solid fa-chart-pie"></i> Genel Bakış</a>
+                <a href="#duyuru-ekle"><i class="fa-solid fa-bullhorn"></i> Duyuru Oluştur</a>
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Ana Site</a>
+            </nav>
+        </aside>
+        <main class="admin-main">
+            <header class="admin-header">
+                <div><span class="eyebrow dark">Yönetim Paneli</span><h1>Merhaba, Hande</h1></div>
+                <a class="btn btn-primary" href="index.html"><i class="fa-solid fa-house"></i> Siteye Dön</a>
+            </header>
+            <section id="genel">
+                <div class="stats-grid">
+                    <article class="stat-card"><span>Toplam Öğrenci</span><strong>1.284</strong></article>
+                    <article class="stat-card"><span>Aktif Kurslar</span><strong>18</strong></article>
+                    <article class="stat-card"><span>Bu Ay Kayıtlar</span><strong>96</strong></article>
+                </div>
+                <div class="chart-grid">
+                    <article class="chart-card">
+                        <h2>Kurs Tercih Dağılımı</h2>
+                        <canvas id="courseChart" aria-label="Kurslara göre öğrenci tercih dağılımı" role="img"></canvas>
+                        <p class="chart-note">Toplam 1.284 öğrenci · Örnek dağılım</p>
+                    </article>
+                    <article class="chart-card">
+                        <h2>Aylık Kayıt İstatistikleri</h2>
+                        <canvas id="registrationChart" aria-label="2026 aylarına göre yeni öğrenci kayıtları" role="img"></canvas>
+                        <p class="chart-note">2026 yılı · Aralık ayı güncel kayıt sayısı</p>
+                    </article>
+                </div>
+            </section>
+            <section id="duyuru-ekle" class="admin-form">
+                <h2 style="font-family:'Playfair Display',serif">Yeni Duyuru Oluştur</h2>
+                <form id="announcementForm">
+                    <div class="field"><label for="announcementTitle">Duyuru Başlığı</label><input id="announcementTitle" type="text" placeholder="Duyuru başlığını yazın" required></div>
+                    <div class="field"><label for="announcementContent">İçerik</label><textarea id="announcementContent" placeholder="Duyuru içeriğini yazın" required></textarea></div>
+                    <div class="field">
+                        <label>Belge veya Görsel Ekle</label>
+                        <label class="drop-zone" for="announcementFile">
+                            <input id="announcementFile" type="file" accept=".pdf,.doc,.docx,image/*">
+                            <span><i class="fa-solid fa-cloud-arrow-up" style="display:block;font-size:28px;margin-bottom:8px"></i>PDF, Word veya görsel dosyası seçin</span>
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Duyuruyu Yayınla</button>
+                    <div class="form-success" role="status"></div>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script>
+        const chartColors = ["#24483b", "#c5a46a", "#91a89d", "#dcd2c2"];
+        const courseCounts = [488, 347, 231, 218];
+
+        new Chart(document.getElementById("courseChart"), {
+            type: "doughnut",
+            data: {
+                labels: ["Aşçılık", "Pastacılık", "Ekmekçilik", "Workshop"],
+                datasets: [{
+                    data: courseCounts,
+                    backgroundColor: chartColors,
+                    borderWidth: 0,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: "bottom", labels: { padding: 18, usePointStyle: true } },
+                    tooltip: {
+                        callbacks: {
+                            label(context) {
+                                const total = context.dataset.data.reduce((sum, value) => sum + value, 0);
+                                const percentage = (context.raw / total * 100).toFixed(1);
+                                return `${context.label}: ${context.raw} öğrenci (%${percentage})`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById("registrationChart"), {
+            type: "bar",
+            data: {
+                labels: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+                datasets: [{
+                    label: "Yeni kayıt",
+                    data: [42, 58, 48, 72, 64, 85, 79, 91, 74, 103, 112, 96],
+                    backgroundColor: "#24483b",
+                    hoverBackgroundColor: "#c5a46a",
+                    borderRadius: 4,
+                    maxBarThickness: 34
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: context => `${context.raw} yeni kayıt` } }
+                },
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 20 }, grid: { color: "#eef1ef" } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        document.getElementById("announcementForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const success = this.querySelector(".form-success");
+            success.textContent = "Duyuru başarıyla yayınlandı.";
+            success.classList.add("show");
+            this.reset();
+        });
+
+        document.getElementById("announcementFile").addEventListener("change", function () {
+            if (this.files[0]) {
+                this.closest(".drop-zone").querySelector("span").innerHTML = `<strong>${this.files[0].name}</strong><br>Dosya seçildi`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>Bana Uygun Kursu Bul | GastroAtölye</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mutfak ilgi alanınıza ve hedeflerinize uygun GastroAtölye eğitimini bulun.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Ana gezinme">
+            <a class="brand" href="index.html" aria-label="Ana sayfa">
+                <span class="brand-mark"><i class="fa-solid fa-wheat-awn"></i></span>
+                <span><strong>Gastro</strong><small>ATÖLYE</small></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            <div class="nav-links">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="hakkimizda.html">Hakkımızda</a>
+                <a href="misyon-vizyon.html">Misyon-Vizyon</a>
+                <div class="dropdown">
+                    <button type="button">Ürünlerimiz <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="dropdown-menu">
+                        <a href="kurs-detay.html?kurs=ascilik">Aşçılık</a>
+                        <a href="kurs-detay.html?kurs=pastacilik">Pastacılık</a>
+                        <a href="kurs-detay.html?kurs=ekmekcilik">Ekmekçilik</a>
+                        <a href="kurs-detay.html?kurs=workshop">Özel Workshoplar</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button type="button">Birimlerimiz <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="dropdown-menu">
+                        <a href="hakkimizda.html#egitim">Eğitim Birimi</a>
+                        <a href="hakkimizda.html#atolye">Atölye Birimi</a>
+                        <a href="hakkimizda.html#kariyer">Kariyer Birimi</a>
+                    </div>
+                </div>
+                <a href="iletisim.html">İletişim</a>
+                <a class="active" href="kurs-bul.html" aria-current="page">Kursunu Bul</a>
+                <a href="admin.html" class="nav-admin"><i class="fa-solid fa-lock"></i> Admin Paneli</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="quiz-section">
+            <div class="container">
+                <div class="quiz-intro">
+                    <span class="eyebrow dark">Lezzet yolculuğuna başla</span>
+                    <h1>Bana Uygun Kursu Bul</h1>
+                    <p>Dört kısa soruyla mutfak tutkunuzu en iyi yansıtan eğitimi keşfedin.</p>
+                </div>
+
+                <section class="quiz-card" id="quiz" aria-labelledby="questionTitle">
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-meta">
+                            <span id="questionCount">Soru 1 / 4</span>
+                            <span id="progressPercent">%25</span>
+                        </div>
+                        <div class="quiz-progress-track" role="progressbar" aria-label="Test ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+                            <div class="quiz-progress-bar" id="progressBar"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-step-content" id="questionContent">
+                        <h2 class="quiz-question" id="questionTitle" tabindex="-1"></h2>
+                        <div class="quiz-options" id="answerOptions" role="group" aria-labelledby="questionTitle"></div>
+                    </div>
+                    <div class="quiz-controls">
+                        <button class="quiz-back" id="backButton" type="button"><i class="fa-solid fa-arrow-left"></i> Geri</button>
+                        <button class="btn btn-primary quiz-next" id="nextButton" type="button" disabled>Sonraki Soru <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </section>
+
+                <section class="quiz-result" id="quizResult" aria-live="polite" aria-labelledby="resultTitle" hidden>
+                    <div class="quiz-result-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <span class="eyebrow dark">Sana en uygun eğitim</span>
+                    <h2 id="resultTitle" tabindex="-1"></h2>
+                    <p id="resultDescription"></p>
+                    <div class="quiz-badges" id="resultBadges"></div>
+                    <div class="quiz-result-actions">
+                        <a class="btn btn-primary" id="courseLink" href="kurs-detay.html">Kurs Detaylarını İncele <i class="fa-solid fa-arrow-right"></i></a>
+                        <button class="quiz-restart" id="restartButton" type="button"><i class="fa-solid fa-rotate-left"></i> Testi Tekrar Çöz</button>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div><a class="brand footer-brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-wheat-awn"></i></span><span><strong>Gastro</strong><small>ATÖLYE</small></span></a><p>GastroAtölye, geleceğin mutfak profesyonellerini yetenek, disiplin ve tutkuyla yetiştiriyor.</p></div>
+            <div><h3>İletişim</h3><p><i class="fa-solid fa-location-dot"></i> Moda Caddesi No: 42, Kadıköy / İstanbul</p><p><i class="fa-solid fa-phone"></i> 0216 555 18 24</p><p><i class="fa-solid fa-envelope"></i> merhaba@gastroatolye.com</p></div>
+            <div><h3>Hızlı Bağlantılar</h3><a href="hakkimizda.html">Hakkımızda</a><a href="kurs-detay.html?kurs=ascilik">Eğitimler</a><a href="duyurular.html">Duyurular</a><a href="iletisim.html">İletişim</a></div>
+            <div><h3>Bizi Takip Edin</h3><div class="socials"><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></div></div>
+        </div>
+        <div class="copyright container"><span>© 2026 GastroAtölye</span><span>Designed by Hande Sever</span></div>
+    </footer>
+    <script src="js/main.js?v=2"></script>
+    <script>
+        const questions = [
+            {
+                title: "Mutfakta seni en çok ne heyecanlandırır?",
+                options: [
+                    "Farklı soslar, baharatlar ve ana yemek teknikleriyle tabak tasarlamak",
+                    "Çikolata, krema ve hassas ölçülerle göz alıcı tatlılar hazırlamak",
+                    "Un, su ve mayanın mucizesiyle çıtır kabuklu artisan ekmekler yoğurmak",
+                    "Kısa sürede yeni bir dünya mutfağı veya tek bir özel teknik öğrenmek"
+                ]
+            },
+            {
+                title: "Bu eğitim için ne kadar zaman ayırabilirsin?",
+                options: [
+                    "Kapsamlı ve uzun soluklu bir profesyonel mutfak programı",
+                    "Haftada birkaç gün, adım adım ustalaşacağım düzenli bir kurs",
+                    "Hamur ve mayalanma süreçlerini takip edebileceğim odaklı bir program",
+                    "Sadece bir hafta sonu veya tek bir akşam, hızlı ve keyifli bir deneyim"
+                ]
+            },
+            {
+                title: "Mutfak deneyimin şu an ne seviyede?",
+                options: [
+                    "Temel bilgim var, profesyonel mutfak disiplini kazanmak istiyorum",
+                    "Evde tatlı yapmayı seviyorum, şef tekniklerini öğrenmek istiyorum",
+                    "Hamur işlerine meraklıyım, ekşi maya ve fermantasyonun sırrını çözmek istiyorum",
+                    "Başlangıç seviyesindeyim veya hobi amaçlı keyifli vakit geçirmek istiyorum"
+                ]
+            },
+            {
+                title: "Eğitim sonunda elinde ne olmasını hayal ediyorsun?",
+                options: [
+                    "Kendi menümü oluşturabilecek düzeyde profesyonel aşçılık yetkinliği",
+                    "Vitrinlik pastalar, tartlar ve eklerler yapabilecek ince işçilik",
+                    "Kendi ekşi mayamla fırın kalitesinde ekmekler ve kruvasanlar",
+                    "Sevdiklerime hemen hazırlayabileceğim birkaç havalı imza tarif"
+                ]
+            }
+        ];
+
+        const courses = [
+            {
+                name: "Profesyonel Aşçılık Programı",
+                duration: "12 Hafta",
+                level: "Profesyonel Seviye",
+                detail: "ascilik",
+                description: "Soslar, pişirme teknikleri ve menü tasarımıyla mutfaktaki temel becerilerini profesyonel bir seviyeye taşı. Eğitim sonunda kendi menünü güvenle oluşturabilecek donanıma sahip ol."
+            },
+            {
+                name: "Pastacılık ve Çikolata Sanatı",
+                duration: "8 Hafta",
+                level: "Orta Seviye",
+                detail: "pastacilik",
+                description: "Hassas pastacılık tekniklerini öğrenerek hayalindeki zarif tatlıları kendi ellerinle hazırla. Ustalıkla çalıştıkça vitrinde sergilemeye değer pasta, tart ve eklerlere imza atacaksın."
+            },
+            {
+                name: "Usta Ekmekçilik",
+                duration: "6 Hafta",
+                level: "Temel ve Orta Seviye",
+                detail: "ekmekcilik",
+                description: "Ekşi maya, fermantasyon ve hamur şekillendirme süreçlerinin inceliklerini uygulamalı olarak keşfet. Kendi mayanla fırın kalitesinde ekmekler ve kruvasanlar yapmanın keyfini yaşa."
+            },
+            {
+                name: "Özel Gastronomi Workshopları",
+                duration: "1 Gün / Hafta Sonu",
+                level: "Tüm Seviyeler",
+                detail: "workshop",
+                description: "Merak ettiğin yeni mutfakları ve özel teknikleri keyifli, uygulamalı bir atölyede keşfet. Kısa sürede öğrendiğin imza tariflerle sevdiklerine unutulmaz lezzetler hazırla."
+            }
+        ];
+
+        const quiz = document.getElementById("quiz");
+        const questionTitle = document.getElementById("questionTitle");
+        const answerOptions = document.getElementById("answerOptions");
+        const questionCount = document.getElementById("questionCount");
+        const progressPercent = document.getElementById("progressPercent");
+        const progressBar = document.getElementById("progressBar");
+        const progressTrack = document.querySelector(".quiz-progress-track");
+        const nextButton = document.getElementById("nextButton");
+        const backButton = document.getElementById("backButton");
+        const quizResult = document.getElementById("quizResult");
+        const answers = [];
+        let currentQuestion = 0;
+
+        function renderQuestion() {
+            const question = questions[currentQuestion];
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            questionCount.textContent = `Soru ${currentQuestion + 1} / ${questions.length}`;
+            progressPercent.textContent = `%${progress}`;
+            progressBar.style.width = `${progress}%`;
+            progressTrack.setAttribute("aria-valuenow", progress);
+            questionTitle.textContent = question.title;
+            answerOptions.innerHTML = question.options.map((option, index) => `
+                <button class="quiz-option" type="button" data-option="${index}" aria-pressed="${answers[currentQuestion] === index}">
+                    <span class="quiz-option-letter">${String.fromCharCode(65 + index)}</span>
+                    <span>${option}</span>
+                </button>
+            `).join("");
+            nextButton.disabled = answers[currentQuestion] === undefined;
+            nextButton.innerHTML = currentQuestion === questions.length - 1
+                ? 'Sonucu Gör <i class="fa-solid fa-arrow-right"></i>'
+                : 'Sonraki Soru <i class="fa-solid fa-arrow-right"></i>';
+            backButton.disabled = currentQuestion === 0;
+        }
+
+        answerOptions.addEventListener("click", (event) => {
+            const option = event.target.closest("[data-option]");
+            if (!option) return;
+            answers[currentQuestion] = Number(option.dataset.option);
+            answerOptions.querySelectorAll(".quiz-option").forEach((button) => {
+                button.setAttribute("aria-pressed", String(button === option));
+            });
+            nextButton.disabled = false;
+        });
+
+        function showResult() {
+            const scores = [0, 0, 0, 0];
+            answers.forEach((answer) => { scores[answer] += 1; });
+            const highestScore = Math.max(...scores);
+            const winner = [...answers].reverse().find((answer) => scores[answer] === highestScore);
+            const course = courses[winner];
+
+            document.getElementById("resultTitle").textContent = course.name;
+            document.getElementById("resultDescription").textContent = course.description;
+            document.getElementById("resultBadges").innerHTML = `
+                <span class="quiz-badge"><i class="fa-regular fa-clock"></i> ${course.duration}</span>
+                <span class="quiz-badge"><i class="fa-solid fa-signal"></i> ${course.level}</span>
+            `;
+            document.getElementById("courseLink").href = `kurs-detay.html?kurs=${course.detail}`;
+            quiz.hidden = true;
+            quizResult.hidden = false;
+            requestAnimationFrame(() => quizResult.classList.add("is-visible"));
+            document.getElementById("resultTitle").focus({ preventScroll: true });
+        }
+
+        nextButton.addEventListener("click", () => {
+            if (answers[currentQuestion] === undefined) return;
+            if (currentQuestion === questions.length - 1) {
+                showResult();
+                return;
+            }
+            currentQuestion += 1;
+            renderQuestion();
+            questionTitle.focus({ preventScroll: true });
+        });
+
+        backButton.addEventListener("click", () => {
+            if (currentQuestion === 0) return;
+            currentQuestion -= 1;
+            renderQuestion();
+            questionTitle.focus({ preventScroll: true });
+        });
+
+        document.getElementById("restartButton").addEventListener("click", () => {
+            answers.length = 0;
+            currentQuestion = 0;
+            quizResult.classList.remove("is-visible");
+            quizResult.hidden = true;
+            quiz.hidden = false;
+            renderQuestion();
+            questionTitle.focus({ preventScroll: true });
+        });
+
+        renderQuestion();
+    </script>
+</body>
+</html>
